@@ -21,7 +21,7 @@
             "email": "gitarar98@yandex.ru"
         }
     ],
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "version": "1.0",
     "require-dev": {
         "phpunit/phpunit": "^11.5"
