@@ -1,0 +1,28 @@
+{
+    "name": "rkov/validator",
+    "description": "Помощник для валидации массива",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Rkov\\Validator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.3"
+    },
+    "authors": [
+        {
+            "name": "Яков",
+            "email": "gitarar98@yandex.ru"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    }
+}
