@@ -8,11 +8,9 @@ use Rkov\Validator\Exceptions\ValidateException;
 
 abstract class Element
 {
-    public const string POSTFIX = 'element';
-
     abstract protected function isRequired(): bool;
 
-    abstract protected function getTypes(): array;
+    abstract protected function isTypeElement(mixed $currentElement): bool;
 
     abstract protected function isCheck(ElementData $elementData): bool;
 
@@ -47,21 +45,15 @@ abstract class Element
     /**
      * @throws ElementException
      */
-    private function checkTypeElement(ElementData $elementData): void
+    protected function checkTypeElement(ElementData $elementData): void
     {
-        $type = gettype($elementData->getElementValue($this));
-
-        if (in_array($type, $this->getTypes())) {
+        if ($this->isTypeElement($elementData->getElementValue($this))) {
             return;
         }
 
-        $types = join(', ', $this->getTypes());
-
-        $message = sprintf("The path [%s]: The element [%s] waiting [%s],you type [%s]",
+        $message = sprintf("The path [%s]: The element [%s] not check element",
             $elementData->getPath(),
             $this->getName(),
-            $types,
-            $type
         );
 
         $this->throwElementExceptions($message, $elementData);

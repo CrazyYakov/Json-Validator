@@ -20,12 +20,12 @@ class MinElement extends Element
         return (! ($needle !== null)) || $needle >= $configs;
     }
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
+        return in_array(gettype($currentElement), [
             'integer',
             'float'
-        ];
+        ]);
     }
 
     public function getName(): string

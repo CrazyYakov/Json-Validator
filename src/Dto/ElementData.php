@@ -4,7 +4,7 @@ namespace Rkov\Validator\Dto;
 
 use Rkov\Validator\Elements\Element;
 use Rkov\Validator\Helpers\Arr;
-use Rkov\Validator\JsonValidator;
+use Rkov\Validator\Validator;
 use Rkov\Validator\Path;
 use StdClass;
 
@@ -16,17 +16,17 @@ class ElementData
 
     private Path $path;
 
-    public function __construct(mixed $response, array|JsonValidator $validator, Path $path)
+    public function __construct(mixed $response, array|Validator $validator, Path $path)
     {
         $this->response = $response;
         $this->setValidator($validator);
         $this->path = $path;
     }
 
-    private function setValidator(array|JsonValidator $validator): void
+    private function setValidator(array|Validator $validator): void
     {
-        if ($validator instanceof JsonValidator) {
-            $validator = array_merge($validator->elements(), [
+        if ($validator instanceof Validator) {
+            $validator = array_merge($validator->element()->toArray(), [
                 'type' => $validator->type(),
                 'required' => $validator->required(),
             ]);

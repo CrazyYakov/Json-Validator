@@ -2,11 +2,11 @@
 
 namespace Rkov\Validator;
 
-interface JsonValidator
+interface Validator
 {
     public function type(): string;
 
     public function required(): callable|bool;
 
-    public function elements(): array;
+    public function element(): ItemValidator;
 }

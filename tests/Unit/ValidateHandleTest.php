@@ -6,7 +6,8 @@ use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 use Rkov\Validator\Exceptions\ElementException;
 use Rkov\Validator\Exceptions\ValidateException;
-use Rkov\Validator\JsonValidator;
+use Rkov\Validator\ItemValidator;
+use Rkov\Validator\Validator;
 use Rkov\Validator\Validate;
 
 class ValidateHandleTest extends TestCase
@@ -14,15 +15,25 @@ class ValidateHandleTest extends TestCase
     protected string $type = 'array';
     protected bool $required = true;
 
-    protected array $elements = [
-        'items' => [
-            'type' => 'integer',
-            'required' => true,
-            'min' => 5,
-            'max' => 10
-        ]
-    ];
+    protected ItemValidator $elements;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->elements = $this->createMock(ItemValidator::class);
+
+        $this->elements
+            ->method('toArray')
+            ->willReturn([
+                'items' => [
+                    'type' => 'integer',
+                    'required' => true,
+                    'min' => 5,
+                    'max' => 10
+                ]
+            ]);
+    }
 
     public function test_jsonValidateClass()
     {
@@ -35,10 +46,16 @@ class ValidateHandleTest extends TestCase
     {
         $this->expectNotToPerformAssertions();
 
-        $validator = array_merge($this->elements, [
+        $validator = [
             'type' => $this->type,
             'required' => $this->required,
-        ]);
+            'items' => [
+                'type' => 'integer',
+                'required' => true,
+                'min' => 5,
+                'max' => 10
+            ]
+        ];
 
         Validate::make($this->getResponse(), $validator);
     }
@@ -65,9 +82,15 @@ class ValidateHandleTest extends TestCase
     {
         $this->expectException(ElementException::class);
 
-        $missingRequiredValidator = array_merge($this->elements, [
+        $missingRequiredValidator = [
             'type' => $this->type,
-        ]);
+            'items' => [
+                'type' => 'integer',
+                'required' => true,
+                'min' => 5,
+                'max' => 10
+            ]
+        ];
 
         Validate::make($this->getResponse(), $missingRequiredValidator);
     }
@@ -86,12 +109,12 @@ class ValidateHandleTest extends TestCase
     /**
      * @throws Exception
      */
-    protected function getJsonValidator(): JsonValidator
+    protected function getJsonValidator(): Validator
     {
-        $jsonValidator = $this->createMock(JsonValidator::class);
+        $jsonValidator = $this->createMock(Validator::class);
         $jsonValidator->method('type')->willReturn($this->type);
         $jsonValidator->method('required')->willReturn($this->required);
-        $jsonValidator->method('elements')->willReturn($this->elements);
+        $jsonValidator->method('element')->willReturn($this->elements);
 
         return $jsonValidator;
     }

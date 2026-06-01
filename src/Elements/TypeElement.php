@@ -17,13 +17,16 @@ class TypeElement extends Element
         return (bool) Types::getType($elementData, $this);
     }
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
+        if ($currentElement instanceof Types) {
+            return true;
+        }
+
+        return in_array(gettype($currentElement), [
             'string',
             'array',
-            'object'
-        ];
+        ]);
     }
 
     public function getName(): string

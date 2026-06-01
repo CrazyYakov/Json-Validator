@@ -25,12 +25,9 @@ class CountElement extends Element
         return $element == $countResponse;
     }
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
-            'integer',
-            'object'
-        ];
+        return is_array($currentElement) || is_callable($currentElement);
     }
 
     public function getName(): string

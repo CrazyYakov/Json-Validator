@@ -17,7 +17,7 @@ class ElementTest extends TestCase
 
         $element = $this->createMock(Element::class);
         $element->method('isRequired')->willReturn(true);
-        $element->method('getTypes')->willReturn(['string']);
+        $element->method('isTypeElement')->willReturn(true);
         $element->method('isCheck')->willReturn(true);
         $element->method('getName')->willReturn('test');
 

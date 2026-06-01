@@ -22,12 +22,9 @@ class RequiredElement extends Element
     }
 
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
-            'boolean',
-            'object'
-        ];
+        return is_callable($currentElement) || is_bool($currentElement);
     }
 
     public function getName(): string

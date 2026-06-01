@@ -35,11 +35,11 @@ class ItemsElement extends Element
         return true;
     }
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
+        return in_array(gettype($currentElement), [
             'array'
-        ];
+        ]);
     }
 
     public function getName(): string

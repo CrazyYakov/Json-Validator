@@ -31,11 +31,9 @@ class PropertiesElement extends Element
         return true;
     }
 
-    protected function getTypes(): array
+    protected function isTypeElement(mixed $currentElement): bool
     {
-        return [
-            'array'
-        ];
+        return gettype($currentElement) == 'array';
     }
 
     public function getName(): string
