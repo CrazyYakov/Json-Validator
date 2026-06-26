@@ -11,7 +11,7 @@
   "repositories": [
     {
       "type": "vsc",
-      "url": "https://gitflic.ru/project/rkov/jsonvalidator.git"
+      "url": "https://github.com/CrazyYakov/Json-Validator.git"
     }
   ]
 }
