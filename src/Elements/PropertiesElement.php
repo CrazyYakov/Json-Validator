@@ -23,7 +23,7 @@ class PropertiesElement extends Element
         foreach ($elementData->getElementValue($this) as $key => $validator) {
             $elementData->getPath()->addPath($key);
 
-            Validate::coincidence($elementData->getResponse(), $validator, $elementData->getPath());
+            Validate::coincidence($elementData->getPayload(), $validator, $elementData->getPath());
 
             $elementData->getPath()->back();
         }

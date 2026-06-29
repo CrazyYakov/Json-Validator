@@ -12,13 +12,13 @@ class ElementData
 {
     private array $validator;
 
-    private mixed $response;
+    private mixed $payload;
 
     private Path $path;
 
-    public function __construct(mixed $response, array|Validator $validator, Path $path)
+    public function __construct(mixed $payload, array|Validator $validator, Path $path)
     {
-        $this->response = $response;
+        $this->payload = $payload;
         $this->setValidator($validator);
         $this->path = $path;
     }
@@ -40,14 +40,14 @@ class ElementData
         return $this->path;
     }
 
-    public function getResponse(): mixed
+    public function getPayload(): mixed
     {
-        return $this->response;
+        return $this->payload;
     }
 
     public function getResponseByPath(): mixed
     {
-        return $this->path->getValue($this->response);
+        return $this->path->getValue($this->payload);
     }
 
     public function elementExist(Element $element): bool
@@ -64,7 +64,7 @@ class ElementData
     {
         $default = new StdClass;
 
-        $response = $this->getPath()->getValue($this->getResponse(), $default);
+        $response = $this->getPath()->getValue($this->getPayload(), $default);
 
         return $response !== $default;
     }

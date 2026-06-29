@@ -16,7 +16,7 @@ class ValidateException extends Exception
 
     public function getResponse(): array
     {
-        return $this->elementData->getResponse();
+        return $this->elementData->getPayload();
     }
 
     public function setElementData(ElementData $elementData): static

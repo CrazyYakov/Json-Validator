@@ -3,9 +3,8 @@
 namespace Rkov\Validator;
 
 use Countable;
+use Rkov\Validator\Exceptions\PathException;
 use Rkov\Validator\Helpers\Arr;
-use RuntimeException;
-use TypeError;
 
 class Path implements Countable
 {
@@ -15,6 +14,9 @@ class Path implements Countable
      */
     protected array $pathSegment = [];
 
+    /**
+     * @throws PathException
+     */
     public function __construct(mixed $path = null)
     {
         $parsePath = match (true) {
@@ -28,13 +30,13 @@ class Path implements Countable
 
             is_null($path) => [],
 
-            default => throw new TypeError("The path must be an array list or a string.")
+            default => throw new PathException("The path must be an array list or a string.")
         };
 
         $filterPath = array_filter($parsePath, fn($item) => is_string($item) || is_int($item));
 
         if (count($parsePath) !== count($filterPath)) {
-            throw new RuntimeException("The path must consist of strings or integers.");
+            throw new PathException("The path must consist of strings or integers.");
         }
 
         $this->pathSegment = $parsePath;

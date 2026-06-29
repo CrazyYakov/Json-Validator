@@ -24,7 +24,7 @@ class ItemsElement extends Element
             $elementData->getPath()->addPath($indexItem);
 
             Validate::coincidence(
-                $elementData->getResponse(),
+                $elementData->getPayload(),
                 $elementData->getElementValue($this),
                 $elementData->getPath()
             );

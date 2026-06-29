@@ -14,9 +14,9 @@ class ElementException extends Exception
         return $this->elementData->getPath();
     }
 
-    public function getResponse(): array
+    public function getPayload(): array
     {
-        return $this->elementData->getResponse();
+        return $this->elementData->getPayload();
     }
 
     public function setElementData(ElementData $elementData): static

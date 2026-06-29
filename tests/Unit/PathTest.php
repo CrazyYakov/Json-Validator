@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Rkov\Validator\Path;
+use stdClass;
 
 class PathTest extends TestCase
 {
@@ -71,5 +72,23 @@ class PathTest extends TestCase
         $actual = $path->getValue($array);
 
         $this->assertEquals($actual, $value);
+    }
+
+    public function test_PathExceptionType()
+    {
+        $this->expectExceptionMessage('The path must be an array list or a string');
+
+        new Path(new StdClass());
+    }
+
+    public function test_PathException()
+    {
+        $this->expectExceptionMessage('The path must consist of strings or integers');
+
+        new Path([
+            'test',
+            1,
+            new StdClass()
+        ]);
     }
 }

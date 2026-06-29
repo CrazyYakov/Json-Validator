@@ -16,7 +16,7 @@ class CountElement extends Element
     {
         $element = $elementData->getElementValue($this);
 
-        $countResponse = count($elementData->getResponse());
+        $countResponse = count($elementData->getPayload());
 
         if (is_callable($element)) {
             return call_user_func($element, $countResponse);
