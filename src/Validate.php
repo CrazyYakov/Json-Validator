@@ -41,7 +41,7 @@ class Validate
 
         ($typeElement = new TypeElement)->check($elementData);
 
-        Types::getType($elementData, $typeElement)->isCoincidence($elementData);
+        Type::getType($elementData, $typeElement)->isCoincidence($elementData);
     }
 
     public static function isExistResponse(ElementData $elementData): bool

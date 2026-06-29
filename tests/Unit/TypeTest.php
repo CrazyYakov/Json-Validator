@@ -4,7 +4,7 @@ namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Random\Randomizer;
-use Rkov\Validator\Types;
+use Rkov\Validator\Type;
 use Rkov\Validator\Validate;
 
 class TypeTest extends TestCase
@@ -236,13 +236,35 @@ class TypeTest extends TestCase
         ];
 
         $validator = [
-            'type' => Types::object,
+            'type' => Type::OBJECT,
             'required' => true,
             'properties' => [
                 'null' => [
-                    'type' => Types::null,
+                    'type' => Type::NULL,
                     'required' => true,
                 ]
+            ]
+        ];
+
+        Validate::make($response, $validator);
+    }
+
+    public function test_base_array()
+    {
+        $this->expectNotToPerformAssertions();
+
+        $response = [
+            1,2,3,4,5
+        ];
+
+        $validator = [
+            'type' => Type::ARRAY,
+            'required' => true,
+            'items' => [
+                'type' => 'integer',
+                'required' => true,
+                'min' => 1,
+                'max' => 5
             ]
         ];
 

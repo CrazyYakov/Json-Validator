@@ -6,7 +6,6 @@ use Rkov\Validator\Dto\ElementData;
 use Rkov\Validator\Elements\CountElement;
 use Rkov\Validator\Elements\ItemsElement;
 use Rkov\Validator\Elements\TypeElement;
-use Rkov\Validator\Types;
 
 class ArrayObjectType extends Type
 {
@@ -22,6 +21,6 @@ class ArrayObjectType extends Type
     public static function isCurrentType(ElementData $elementData): bool
     {
         return gettype($elementData->getResponseByPath()) == 'array'
-            && $elementData->getElementValue(new TypeElement()) == Types::arrayObject->name;
+            && $elementData->getElementValue(new TypeElement()) == \Rkov\Validator\Type::ARRAY_OBJECT->value;
     }
 }

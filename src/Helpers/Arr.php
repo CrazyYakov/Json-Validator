@@ -4,13 +4,13 @@ namespace Rkov\Validator\Helpers;
 
 use StdClass;
 
-class Arr
+final class Arr
 {
     protected const string SEPARATOR = ".";
 
     public static function get(array $array, string $key, mixed $default = null): mixed
     {
-        foreach (explode(static::SEPARATOR, $key) as $segment) {
+        foreach (explode(Arr::SEPARATOR, $key) as $segment) {
             if (is_array($array) && array_key_exists($segment, $array)) {
                 $array = $array[$segment];
 
@@ -27,7 +27,7 @@ class Arr
     {
         $temp = &$array;
 
-        foreach (explode(static::SEPARATOR, $key) as $segment) {
+        foreach (explode(Arr::SEPARATOR, $key) as $segment) {
             $temp = &$temp[$segment];
         }
 
@@ -40,7 +40,7 @@ class Arr
     {
         $default = new StdClass;
 
-        $value = static::get($array, $key, $default);
+        $value = Arr::get($array, $key, $default);
 
         return $value !== $default;
     }

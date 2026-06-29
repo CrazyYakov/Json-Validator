@@ -25,10 +25,7 @@ abstract class Type
     {
         $elements = array_merge($this->getElements(), static::$customElement);
 
-        array_map(
-            fn(Element $typeElement) => $typeElement->check($elementData),
-            $elements
-        );
+        array_map(fn(Element $typeElement) => $typeElement->check($elementData), $elements);
     }
 
     public static function getName(): string

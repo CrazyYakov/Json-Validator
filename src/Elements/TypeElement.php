@@ -3,7 +3,7 @@
 namespace Rkov\Validator\Elements;
 
 use Rkov\Validator\Dto\ElementData;
-use Rkov\Validator\Types;
+use Rkov\Validator\Type;
 
 class TypeElement extends Element
 {
@@ -14,12 +14,12 @@ class TypeElement extends Element
 
     protected function isCheck(ElementData $elementData): bool
     {
-        return (bool) Types::getType($elementData, $this);
+        return (bool) Type::getType($elementData, $this);
     }
 
     protected function isTypeElement(mixed $currentElement): bool
     {
-        if ($currentElement instanceof Types) {
+        if ($currentElement instanceof Type) {
             return true;
         }
 
